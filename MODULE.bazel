@@ -1,0 +1,27 @@
+"""Demo repo."""
+
+module(name = "bazel-numpy-cross-example")
+
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_python", version = "1.9.0")
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(
+    is_default = True,
+    python_version = "3.13",
+)
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    # download_only and the experimental_* args make the rules use the internal Bazel downloader, which gives us cross-platform wheels.
+    download_only = True,
+    experimental_index_url = "https://pypi.org/simple",
+    experimental_target_platforms = [
+        "cp313_linux_x86_64",
+        "cp313_linux_aarch64",
+    ],
+    hub_name = "pypi",
+    python_version = "3.13",
+    requirements_lock = "//:requirements_lock.txt",
+)
+use_repo(pip, "pypi")

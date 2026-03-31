@@ -1,0 +1,2 @@
+# Use bazel build --config=aarch64 ... to do a cross-compilation for an aarch64 target
+build:aarch64 --platforms=//:linux_aarch64
